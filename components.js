@@ -137,7 +137,8 @@
       try {
         const r = await fetch(BREVO_FORM_URL + '?isAjax=1', { method: 'POST', body: new URLSearchParams(new FormData(form)) });
         const d = await r.json();
-        if (!d.success) throw new Error(d.errors?.EMAIL || d.message);
+        // Les messages d'erreur de Brevo sont en anglais : on affiche les nôtres, en français.
+        if (!d.success) throw new Error(d.errors?.EMAIL ? 'Cette adresse e-mail n’est pas valide.' : '');
         msg.textContent = 'Un message de confirmation vous a été envoyé par e-mail.';
         form.reset();
       } catch (err) {
