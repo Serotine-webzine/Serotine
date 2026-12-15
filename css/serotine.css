@@ -182,3 +182,31 @@ body::after{content:"";position:fixed;inset:0;z-index:9999;pointer-events:none;o
 
 /* Pas de césure automatique */
 *{hyphens:none!important;-webkit-hyphens:none!important}
+/* Téléphone : rangées à défilement latéral, camembert masqué */
+@media (max-width:600px){
+  .g-part,.g-cards{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;gap:14px!important;padding-bottom:10px;scrollbar-width:thin}
+  .g-part,.g-cards{scroll-padding-left:20px}
+  .g-part{padding-top:12px!important;padding-bottom:12px!important}
+  .g-part>*{flex:0 0 78%;scroll-snap-align:start;padding-top:8px!important}
+  .g-cards>*{flex:0 0 84%;scroll-snap-align:start}
+  .camembert{display:none}
+}
+/* Accueil : carte à swiper (couverture + numéros précédents), réseaux dessous */
+.hero-swipe{display:contents}.hero-prev{display:none}
+@media (max-width:600px){
+  .g-hero>div:first-child{display:contents}
+  .g-hero>div:first-child>:nth-child(-n+4){order:1}
+  .g-hero>div:last-child{order:2}
+  .g-hero{gap:0!important;padding-top:14px!important;padding-bottom:16px!important}
+  .g-hero>div:first-child>p{margin-top:8px!important}
+  .g-hero>div:first-child>div:nth-of-type(2){margin-top:12px!important}
+  .g-hero>div:first-child>ul{margin:12px 0 14px!important}
+  .hero-swipe{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:thin;padding-bottom:8px}
+  .hero-swipe>*{flex:0 0 88%!important;scroll-snap-align:start;box-sizing:border-box;background:#ffffff1a;border:1px solid #ffffff40;border-radius:4px}
+  .hero-swipe .g-panel{grid-template-columns:minmax(0,40%) minmax(0,1fr);gap:14px!important;padding:14px!important;margin:0!important;max-width:none!important;border:0;background:none}
+  .hero-swipe .g-panel ul{font-size:14px!important;gap:8px!important}
+  .hero-swipe .g-panel>div>a{display:none!important}
+  .hero-prev{display:block;padding:14px 16px}
+  .hero-prev ul{gap:8px!important;font-size:15px!important}
+  .hero-prev li:nth-child(n+4){display:none}
+}
