@@ -301,7 +301,7 @@ def generate_cards_html(articles: list[dict]) -> str:
               <span style="margin-left:auto;color:#fff;white-space:nowrap">N° {a["issue"]}</span>
             </div>
             <div style="display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-shadow:none">
-              <p style="margin:0;font-size:13px;font-weight:700;background:#fcf8f8;color:#65466e;padding:4px 10px;border-radius:2px">{escape(a["author"])}</p>
+              <p style="margin:0;font-size:13px;font-weight:700;background:#fcf8f8;color:#65466e;padding:4px 10px;border-radius:2px">{escape(display_author(a["author"]))}</p>
               <h3 style="margin:0;font-family:Verdana,Geneva,Tahoma,sans-serif;font-weight:700;font-size:16px;line-height:1.3;background:#65466e;color:#fff;padding:6px 10px;border-radius:2px;border:1px solid #ffffff40">{escape(a["title"])}</h3>
             </div>
           </div>
@@ -331,7 +331,7 @@ def generate_article_html(article: dict) -> str:
     parts      = article["issueLabel"].split("·")
     issue_num  = parts[0].strip()
     page_url   = f"{SITE_URL}/articles/{article['id']}/"
-    description = f"Article de {article['author']} dans Sérotine {article['issueLabel']}."
+    description = f"Article de {display_author(article['author'])} dans Sérotine {article['issueLabel']}."
     title      = escape(article["title"])
     raw_img    = article.get("image", "")
     img        = "../" + raw_img if raw_img.startswith("../") else "../../" + raw_img.lstrip("/")
@@ -345,7 +345,7 @@ def generate_article_html(article: dict) -> str:
     label_parts = date_lbl.split()
     iso = (f"{label_parts[1]}-{MONTH_NUM[label_parts[0]]:02d}"
            if len(label_parts) == 2 and label_parts[0] in MONTH_NUM else "")
-    auteur = AUTHOR_NAMES.get(author_key(article["author"]), article["author"])
+    auteur = display_author(article["author"])
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "Article", "headline": article["title"], "description": description,
          "image": OG_IMAGE, "inLanguage": "fr", "mainEntityOfPage": page_url,
@@ -380,7 +380,7 @@ def generate_article_html(article: dict) -> str:
   <meta property="og:url"         content="{page_url}">
   <meta property="og:image"       content="{OG_IMAGE}">
   <meta property="og:site_name"   content="Sérotine, un souffle de science">
-  <meta property="article:author" content="{escape(article["author"])}">
+  <meta property="article:author" content="{escape(auteur)}">
 
   <meta name="twitter:card"        content="summary_large_image">
   <meta name="twitter:title"       content="{title} — Sérotine">
@@ -403,7 +403,7 @@ def generate_article_html(article: dict) -> str:
         <span style="background:#b1ed4e;color:#374620;padding:4px 8px;border-radius:2px">{type_label}</span>
       </div>
       <h1 style="margin:0 0 12px;font-size:clamp(24px,4.5vw,38px);line-height:1.25;letter-spacing:-.01em">{title}</h1>
-      <p style="margin:0;font-size:15px">Par {escape(article["author"])}</p>
+      <p style="margin:0;font-size:15px">Par {escape(auteur)}</p>
     </header>
     <img src="{img}" alt="Illustration de l'article « {title} »" style="display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:4px;border:1px solid #65466e33;margin-bottom:28px">
     <a class="btn-primary" href="{escape(article["href"])}" target="_blank" rel="noopener" style="display:inline-flex;gap:10px;align-items:center;background:#65466e;color:#fff;padding:16px 24px;border-radius:4px;font-weight:700;font-size:15px;text-decoration:none;transition:transform .2s,box-shadow .2s">Lire l'article dans le webzine <span aria-hidden="true">→</span></a>
@@ -629,7 +629,14 @@ def author_key(name: str) -> str:
 
 
 AUTHOR_KEYS: set[str] = set()   # rempli dans main() à partir de articles.csv
-AUTHOR_NAMES: dict[str, str] = {}   # author_key -> « Prénom Nom » (membres.csv), pour le JSON-LD
+AUTHOR_NAMES: dict[str, str] = {}   # author_key -> « Prénom Nom » (membres.csv)
+
+
+def display_author(name: str) -> str:
+    """Nom affiché : « Prénom Nom », d'après membres.csv même si articles.csv dit « Nom Prénom »."""
+    nom = AUTHOR_NAMES.get(author_key(name), name)
+    # « Hector PILLOT » -> « Hector Pillot » : un mot tout en majuscules est mis en capitale initiale
+    return " ".join(w.capitalize() if len(w) > 1 and w.isupper() else w for w in nom.split())
 
 
 def render_card(membre: dict, show_badge: bool = False) -> str:
