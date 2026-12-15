@@ -7,10 +7,12 @@
   <meta name="google-site-verification" content="ToO2Xp3njj4-Z4Kfo0_wTTDKPtDOIPK_B89PqwQ0Tuo" />
 
   <!-- ═══ TITLE ═══════════════════════════════════════════════════════════ -->
-  <title>Sérotine · Un souffle de science</title>
+  <title>Sérotine : webzine de vulgarisation scientifique | Un souffle de science</title>
 
   <!-- ═══ FAVICON ════════════════════════════════════════════════════════ -->
-  <link rel="icon" href="media/favicon.svg">
+  <link rel="icon" href="media/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="media/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="media/apple-touch-icon.png">
   <link rel="canonical" href="https://serotine.fr/">
 
   <!-- ═══ SEO — description affichée dans Google ══════════════════════════ -->
@@ -20,17 +22,20 @@
   <!-- ═══ OPEN GRAPH (aperçu sur réseaux sociaux / liens partagés) ════════ -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://serotine.fr/">
-  <meta property="og:title" content="Sérotine · Un souffle de science">
+  <meta property="og:title" content="Sérotine : webzine de vulgarisation scientifique | Un souffle de science">
   <meta property="og:description"
     content="Le webzine scientifique associatif porté par AurorAlpes. Articles, numéros et podcast.">
-  <meta property="og:image" content="https://serotine.fr/media/Serotine5.jpg">
+  <meta property="og:image" content="https://serotine.fr/media/og-serotine.jpg">
   <meta property="og:locale" content="fr_FR">
+  <meta property="og:site_name" content="Sérotine, un souffle de science">
 
   <!-- ═══ TWITTER CARD ════════════════════════════════════════════════════ -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Sérotine · Un souffle de science">
+  <meta name="twitter:title" content="Sérotine : webzine de vulgarisation scientifique | Un souffle de science">
   <meta name="twitter:description" content="Le webzine scientifique associatif porté par AurorAlpes.">
-  <meta name="twitter:image" content="https://serotine.fr/media/Serotine5.jpg">
+  <meta name="twitter:image" content="https://serotine.fr/media/og-serotine.jpg">
+
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://serotine.fr/#website","url":"https://serotine.fr/","name":"Sérotine","alternateName":["Sérotine, un souffle de science","Sérotine webzine"],"description":"Webzine de vulgarisation scientifique porté par l'association AurorAlpes.","inLanguage":"fr","publisher":{"@id":"https://serotine.fr/#organization"}},{"@type":"Organization","@id":"https://serotine.fr/#organization","name":"Sérotine","url":"https://serotine.fr/","logo":{"@type":"ImageObject","url":"https://serotine.fr/media/android-chrome-512x512.png"},"sameAs":["https://bsky.app/profile/serotine-media.bsky.social/","https://www.linkedin.com/showcase/s%C3%A9rotine-un-souffle-de-science","https://www.instagram.com/serotine_media/"],"parentOrganization":{"@type":"Organization","name":"AurorAlpes","url":"https://www.auroralpes.fr/"}}]}</script>
 
   <link rel="stylesheet" href="css/serotine.css">
 </head>
@@ -43,7 +48,7 @@
     <section id="top" style="background:linear-gradient(135deg,#302135e6 0%,#302135b8 55%,#302135c7 100%),url('media/hero.svg') center/cover no-repeat,#65466e;color:#fff;overflow:hidden">
       <div  class="g-hero" style="max-width:1240px;margin:0 auto;padding:clamp(20px,2.6vw,36px) 20px clamp(24px,3vw,40px);display:grid;gap:clamp(24px,4vw,56px);align-items:stretch">
         <div>
-          <div style="display:flex;flex-direction:column;align-items:flex-start;width:fit-content;max-width:100%"><h1 id="wordmark" class="wordmark" style="margin:0;display:flex;align-items:flex-end;gap:4px;font-family:Verdana,Geneva,Tahoma,sans-serif;font-weight:700;line-height:1;letter-spacing:-.02em;color:#fff"><img src="media/serotine_logo.svg" alt="S" style="display:block;height:1.35em;width:auto"><span style="display:block;padding-bottom:0;line-height:.8">érotine</span></h1>
+          <div style="display:flex;flex-direction:column;align-items:flex-start;width:fit-content;max-width:100%"><h1 id="wordmark" aria-label="Sérotine" class="wordmark" style="margin:0;display:flex;align-items:flex-end;gap:4px;font-family:Verdana,Geneva,Tahoma,sans-serif;font-weight:700;line-height:1;letter-spacing:-.02em;color:#fff"><img src="media/serotine_logo.svg" alt="" style="display:block;height:1.35em;width:auto"><span style="display:block;padding-bottom:0;line-height:.8">érotine</span></h1>
           <p id="tagline" style="margin:10px 0 0;white-space:nowrap;font-weight:700;font-size:clamp(18px,2.4vw,28px);line-height:1.2;color:#fff">Un souffle de <span style="color:#b1ed4e">science</span></p></div>
           <p style="margin:14px 0 0;max-width:480px;font-size:15px;line-height:1.65;color:#fff">Articles, jeux et poésie, publiés chaque numéro par des bénévoles. Libre d'accès, porté par AurorAlpes.</p>
           <div style="margin-top:18px;display:flex;flex-wrap:wrap;gap:10px">
@@ -92,8 +97,8 @@
       </div>
       <div id="cardsGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:20px">
         <!-- CARDS_START -->
-        <a class="art-card" data-topic="ethno-paleontologie" data-author="Emy crayonne" href="https://serotine-webzine.aflip.in/serotine8.html#page/6" target="_blank" rel="noopener" style="position:relative;display:block;aspect-ratio:16/10;overflow:hidden;border-radius:4px;background:#65466e;color:#fff;text-decoration:none;border:1px solid #65466e33;transition:transform .25s,box-shadow .25s">
-          <img src="media/articles/serotine8_1.webp" alt="" loading="lazy" style="position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover">
+        <a class="art-card" data-topic="ethno-paleontologie" data-author="Emy crayonne" href="https://serotine-webzine.aflip.in/serotine8.html#page/6" target="_blank" rel="noopener" style="position:relative;display:block;aspect-ratio:16/9;overflow:hidden;border-radius:4px;background:#65466e;color:#fff;text-decoration:none;border:1px solid #65466e33;transition:transform .25s,box-shadow .25s">
+          <img src="media/articles/serotine8_1.webp" alt="" loading="lazy" width="1920" height="1080" style="position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover">
           <div style="position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:14px 16px;text-shadow:0 1px 3px #000c,0 2px 12px #000a">
             <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase">
               <span style="background:#b1ed4e;color:#374620;padding:4px 8px;border-radius:2px;text-shadow:none">Article</span>
@@ -106,8 +111,8 @@
             </div>
           </div>
         </a>
-        <a class="art-card" data-topic="" data-author="Bosse Léo" href="https://serotine-webzine.aflip.in/serotine8.html#page/22" target="_blank" rel="noopener" style="position:relative;display:block;aspect-ratio:16/10;overflow:hidden;border-radius:4px;background:#65466e;color:#fff;text-decoration:none;border:1px solid #65466e33;transition:transform .25s,box-shadow .25s">
-          <img src="media/articles/serotine8_2.webp" alt="" loading="lazy" style="position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover">
+        <a class="art-card" data-topic="" data-author="Bosse Léo" href="https://serotine-webzine.aflip.in/serotine8.html#page/22" target="_blank" rel="noopener" style="position:relative;display:block;aspect-ratio:16/9;overflow:hidden;border-radius:4px;background:#65466e;color:#fff;text-decoration:none;border:1px solid #65466e33;transition:transform .25s,box-shadow .25s">
+          <img src="media/articles/serotine8_2.webp" alt="" loading="lazy" width="1920" height="1080" style="position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover">
           <div style="position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:14px 16px;text-shadow:0 1px 3px #000c,0 2px 12px #000a">
             <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase">
               <span style="background:#b1ed4e;color:#374620;padding:4px 8px;border-radius:2px;text-shadow:none">Jeu</span>
@@ -120,8 +125,8 @@
             </div>
           </div>
         </a>
-        <a class="art-card" data-topic="biologie" data-author="Alexandre Gros" href="https://serotine-webzine.aflip.in/serotine8.html#page/24" target="_blank" rel="noopener" style="position:relative;display:block;aspect-ratio:16/10;overflow:hidden;border-radius:4px;background:#65466e;color:#fff;text-decoration:none;border:1px solid #65466e33;transition:transform .25s,box-shadow .25s">
-          <img src="media/articles/serotine8_3.webp" alt="" loading="lazy" style="position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover">
+        <a class="art-card" data-topic="biologie" data-author="Alexandre Gros" href="https://serotine-webzine.aflip.in/serotine8.html#page/24" target="_blank" rel="noopener" style="position:relative;display:block;aspect-ratio:16/9;overflow:hidden;border-radius:4px;background:#65466e;color:#fff;text-decoration:none;border:1px solid #65466e33;transition:transform .25s,box-shadow .25s">
+          <img src="media/articles/serotine8_3.webp" alt="" loading="lazy" width="1920" height="1080" style="position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover">
           <div style="position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:14px 16px;text-shadow:0 1px 3px #000c,0 2px 12px #000a">
             <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase">
               <span style="background:#b1ed4e;color:#374620;padding:4px 8px;border-radius:2px;text-shadow:none">Reportage photo</span>
@@ -134,8 +139,8 @@
             </div>
           </div>
         </a>
-        <a class="art-card" data-topic="astrophysique" data-author="Gay Charley" href="https://serotine-webzine.aflip.in/ddd744c837.html#page/6" target="_blank" rel="noopener" style="position:relative;display:block;aspect-ratio:16/10;overflow:hidden;border-radius:4px;background:#65466e;color:#fff;text-decoration:none;border:1px solid #65466e33;transition:transform .25s,box-shadow .25s">
-          <img src="media/articles/serotine7_1.webp" alt="" loading="lazy" style="position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover">
+        <a class="art-card" data-topic="astrophysique" data-author="Gay Charley" href="https://serotine-webzine.aflip.in/serotine7.html#page/6" target="_blank" rel="noopener" style="position:relative;display:block;aspect-ratio:16/9;overflow:hidden;border-radius:4px;background:#65466e;color:#fff;text-decoration:none;border:1px solid #65466e33;transition:transform .25s,box-shadow .25s">
+          <img src="media/articles/serotine7_1.webp" alt="" loading="lazy" width="1920" height="1080" style="position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover">
           <div style="position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:14px 16px;text-shadow:0 1px 3px #000c,0 2px 12px #000a">
             <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase">
               <span style="background:#b1ed4e;color:#374620;padding:4px 8px;border-radius:2px;text-shadow:none">Article</span>
@@ -148,8 +153,8 @@
             </div>
           </div>
         </a>
-        <a class="art-card" data-topic="" data-author="Bosse Léo" href="https://serotine-webzine.aflip.in/ddd744c837.html#page/20" target="_blank" rel="noopener" style="position:relative;display:block;aspect-ratio:16/10;overflow:hidden;border-radius:4px;background:#65466e;color:#fff;text-decoration:none;border:1px solid #65466e33;transition:transform .25s,box-shadow .25s">
-          <img src="media/articles/serotine7_2.webp" alt="" loading="lazy" style="position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover">
+        <a class="art-card" data-topic="" data-author="Bosse Léo" href="https://serotine-webzine.aflip.in/serotine7.html#page/20" target="_blank" rel="noopener" style="position:relative;display:block;aspect-ratio:16/9;overflow:hidden;border-radius:4px;background:#65466e;color:#fff;text-decoration:none;border:1px solid #65466e33;transition:transform .25s,box-shadow .25s">
+          <img src="media/articles/serotine7_2.webp" alt="" loading="lazy" width="1920" height="1080" style="position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover">
           <div style="position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:14px 16px;text-shadow:0 1px 3px #000c,0 2px 12px #000a">
             <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase">
               <span style="background:#b1ed4e;color:#374620;padding:4px 8px;border-radius:2px;text-shadow:none">Jeu</span>
@@ -162,8 +167,8 @@
             </div>
           </div>
         </a>
-        <a class="art-card" data-topic="" data-author="Emy crayonne" href="https://serotine-webzine.aflip.in/ddd744c837.html#page/22" target="_blank" rel="noopener" style="position:relative;display:block;aspect-ratio:16/10;overflow:hidden;border-radius:4px;background:#65466e;color:#fff;text-decoration:none;border:1px solid #65466e33;transition:transform .25s,box-shadow .25s">
-          <img src="media/articles/serotine7_3.webp" alt="" loading="lazy" style="position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover">
+        <a class="art-card" data-topic="" data-author="Emy crayonne" href="https://serotine-webzine.aflip.in/serotine7.html#page/22" target="_blank" rel="noopener" style="position:relative;display:block;aspect-ratio:16/9;overflow:hidden;border-radius:4px;background:#65466e;color:#fff;text-decoration:none;border:1px solid #65466e33;transition:transform .25s,box-shadow .25s">
+          <img src="media/articles/serotine7_3.webp" alt="" loading="lazy" width="1920" height="1080" style="position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover">
           <div style="position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:14px 16px;text-shadow:0 1px 3px #000c,0 2px 12px #000a">
             <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase">
               <span style="background:#b1ed4e;color:#374620;padding:4px 8px;border-radius:2px;text-shadow:none">Poésie</span>
@@ -176,8 +181,8 @@
             </div>
           </div>
         </a>
-        <a class="art-card" data-topic="biologie" data-author="Emy crayonne" href="https://serotine-webzine.aflip.in/ddd744c837.html#page/24" target="_blank" rel="noopener" style="position:relative;display:block;aspect-ratio:16/10;overflow:hidden;border-radius:4px;background:#65466e;color:#fff;text-decoration:none;border:1px solid #65466e33;transition:transform .25s,box-shadow .25s">
-          <img src="media/articles/serotine7_4.webp" alt="" loading="lazy" style="position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover">
+        <a class="art-card" data-topic="biologie" data-author="Emy crayonne" href="https://serotine-webzine.aflip.in/serotine7.html#page/24" target="_blank" rel="noopener" style="position:relative;display:block;aspect-ratio:16/9;overflow:hidden;border-radius:4px;background:#65466e;color:#fff;text-decoration:none;border:1px solid #65466e33;transition:transform .25s,box-shadow .25s">
+          <img src="media/articles/serotine7_4.webp" alt="" loading="lazy" width="1920" height="1080" style="position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover">
           <div style="position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:14px 16px;text-shadow:0 1px 3px #000c,0 2px 12px #000a">
             <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase">
               <span style="background:#b1ed4e;color:#374620;padding:4px 8px;border-radius:2px;text-shadow:none">Article</span>
@@ -190,8 +195,8 @@
             </div>
           </div>
         </a>
-        <a class="art-card" data-topic="physique" data-author="Pillot Hector" href="https://serotine-webzine.aflip.in/907e4e9b03.html#page/6" target="_blank" rel="noopener" style="position:relative;display:block;aspect-ratio:16/10;overflow:hidden;border-radius:4px;background:#65466e;color:#fff;text-decoration:none;border:1px solid #65466e33;transition:transform .25s,box-shadow .25s">
-          <img src="media/articles/serotine6_1.webp" alt="" loading="lazy" style="position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover">
+        <a class="art-card" data-topic="physique" data-author="Pillot Hector" href="https://serotine-webzine.aflip.in/serotine6.html#page/6" target="_blank" rel="noopener" style="position:relative;display:block;aspect-ratio:16/9;overflow:hidden;border-radius:4px;background:#65466e;color:#fff;text-decoration:none;border:1px solid #65466e33;transition:transform .25s,box-shadow .25s">
+          <img src="media/articles/serotine6_1.webp" alt="" loading="lazy" width="1920" height="1080" style="position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover">
           <div style="position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:14px 16px;text-shadow:0 1px 3px #000c,0 2px 12px #000a">
             <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase">
               <span style="background:#b1ed4e;color:#374620;padding:4px 8px;border-radius:2px;text-shadow:none">Article</span>
@@ -204,8 +209,8 @@
             </div>
           </div>
         </a>
-        <a class="art-card" data-topic="" data-author="Bosse Léo" href="https://serotine-webzine.aflip.in/907e4e9b03.html#page/18" target="_blank" rel="noopener" style="position:relative;display:block;aspect-ratio:16/10;overflow:hidden;border-radius:4px;background:#65466e;color:#fff;text-decoration:none;border:1px solid #65466e33;transition:transform .25s,box-shadow .25s">
-          <img src="media/articles/serotine6_2.webp" alt="" loading="lazy" style="position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover">
+        <a class="art-card" data-topic="" data-author="Bosse Léo" href="https://serotine-webzine.aflip.in/serotine6.html#page/18" target="_blank" rel="noopener" style="position:relative;display:block;aspect-ratio:16/9;overflow:hidden;border-radius:4px;background:#65466e;color:#fff;text-decoration:none;border:1px solid #65466e33;transition:transform .25s,box-shadow .25s">
+          <img src="media/articles/serotine6_2.webp" alt="" loading="lazy" width="1920" height="1080" style="position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover">
           <div style="position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:14px 16px;text-shadow:0 1px 3px #000c,0 2px 12px #000a">
             <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase">
               <span style="background:#b1ed4e;color:#374620;padding:4px 8px;border-radius:2px;text-shadow:none">Jeu</span>
@@ -218,8 +223,8 @@
             </div>
           </div>
         </a>
-        <a class="art-card" data-topic="" data-author="Emy crayonne" href="https://serotine-webzine.aflip.in/907e4e9b03.html#page/20" target="_blank" rel="noopener" style="position:relative;display:block;aspect-ratio:16/10;overflow:hidden;border-radius:4px;background:#65466e;color:#fff;text-decoration:none;border:1px solid #65466e33;transition:transform .25s,box-shadow .25s">
-          <img src="media/articles/serotine6_3.webp" alt="" loading="lazy" style="position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover">
+        <a class="art-card" data-topic="" data-author="Emy crayonne" href="https://serotine-webzine.aflip.in/serotine6.html#page/20" target="_blank" rel="noopener" style="position:relative;display:block;aspect-ratio:16/9;overflow:hidden;border-radius:4px;background:#65466e;color:#fff;text-decoration:none;border:1px solid #65466e33;transition:transform .25s,box-shadow .25s">
+          <img src="media/articles/serotine6_3.webp" alt="" loading="lazy" width="1920" height="1080" style="position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover">
           <div style="position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:14px 16px;text-shadow:0 1px 3px #000c,0 2px 12px #000a">
             <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase">
               <span style="background:#b1ed4e;color:#374620;padding:4px 8px;border-radius:2px;text-shadow:none">Poésie</span>
@@ -232,8 +237,8 @@
             </div>
           </div>
         </a>
-        <a class="art-card" data-topic="astrophysique" data-author="Duchêne Léo" href="https://heyzine.com/flip-book/c5bd9067c1.html#page/6" target="_blank" rel="noopener" style="position:relative;display:block;aspect-ratio:16/10;overflow:hidden;border-radius:4px;background:#65466e;color:#fff;text-decoration:none;border:1px solid #65466e33;transition:transform .25s,box-shadow .25s">
-          <img src="media/articles/serotine5_1.webp" alt="" loading="lazy" style="position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover">
+        <a class="art-card" data-topic="astrophysique" data-author="Duchêne Léo" href="https://serotine-webzine.aflip.in/serotine5.html#page/6" target="_blank" rel="noopener" style="position:relative;display:block;aspect-ratio:16/9;overflow:hidden;border-radius:4px;background:#65466e;color:#fff;text-decoration:none;border:1px solid #65466e33;transition:transform .25s,box-shadow .25s">
+          <img src="media/articles/serotine5_1.webp" alt="" loading="lazy" width="1920" height="1080" style="position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover">
           <div style="position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:14px 16px;text-shadow:0 1px 3px #000c,0 2px 12px #000a">
             <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase">
               <span style="background:#b1ed4e;color:#374620;padding:4px 8px;border-radius:2px;text-shadow:none">7 Merveilles</span>
@@ -246,8 +251,8 @@
             </div>
           </div>
         </a>
-        <a class="art-card" data-topic="" data-author="Bosse Léo" href="https://heyzine.com/flip-book/c5bd9067c1.html#page/16" target="_blank" rel="noopener" style="position:relative;display:block;aspect-ratio:16/10;overflow:hidden;border-radius:4px;background:#65466e;color:#fff;text-decoration:none;border:1px solid #65466e33;transition:transform .25s,box-shadow .25s">
-          <img src="media/articles/serotine5_2.webp" alt="" loading="lazy" style="position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover">
+        <a class="art-card" data-topic="" data-author="Bosse Léo" href="https://serotine-webzine.aflip.in/serotine5.html#page/16" target="_blank" rel="noopener" style="position:relative;display:block;aspect-ratio:16/9;overflow:hidden;border-radius:4px;background:#65466e;color:#fff;text-decoration:none;border:1px solid #65466e33;transition:transform .25s,box-shadow .25s">
+          <img src="media/articles/serotine5_2.webp" alt="" loading="lazy" width="1920" height="1080" style="position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover">
           <div style="position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:14px 16px;text-shadow:0 1px 3px #000c,0 2px 12px #000a">
             <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase">
               <span style="background:#b1ed4e;color:#374620;padding:4px 8px;border-radius:2px;text-shadow:none">Jeu</span>
@@ -260,8 +265,8 @@
             </div>
           </div>
         </a>
-        <a class="art-card" data-topic="biologie" data-author="Strohmeyer Ninon" href="https://heyzine.com/flip-book/c5bd9067c1.html#page/18" target="_blank" rel="noopener" style="position:relative;display:block;aspect-ratio:16/10;overflow:hidden;border-radius:4px;background:#65466e;color:#fff;text-decoration:none;border:1px solid #65466e33;transition:transform .25s,box-shadow .25s">
-          <img src="media/articles/serotine5_3.webp" alt="" loading="lazy" style="position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover">
+        <a class="art-card" data-topic="biologie" data-author="Strohmeyer Ninon" href="https://serotine-webzine.aflip.in/serotine5.html#page/18" target="_blank" rel="noopener" style="position:relative;display:block;aspect-ratio:16/9;overflow:hidden;border-radius:4px;background:#65466e;color:#fff;text-decoration:none;border:1px solid #65466e33;transition:transform .25s,box-shadow .25s">
+          <img src="media/articles/serotine5_3.webp" alt="" loading="lazy" width="1920" height="1080" style="position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover">
           <div style="position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:14px 16px;text-shadow:0 1px 3px #000c,0 2px 12px #000a">
             <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase">
               <span style="background:#b1ed4e;color:#374620;padding:4px 8px;border-radius:2px;text-shadow:none">Article</span>
@@ -274,8 +279,8 @@
             </div>
           </div>
         </a>
-        <a class="art-card" data-topic="astrophysique" data-author="Gay Charley" href="https://heyzine.com/flip-book/5edd108961.html#page/4" target="_blank" rel="noopener" style="position:relative;display:block;aspect-ratio:16/10;overflow:hidden;border-radius:4px;background:#65466e;color:#fff;text-decoration:none;border:1px solid #65466e33;transition:transform .25s,box-shadow .25s">
-          <img src="media/articles/serotine4_1.webp" alt="" loading="lazy" style="position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover">
+        <a class="art-card" data-topic="astrophysique" data-author="Gay Charley" href="https://serotine-webzine.aflip.in/serotine4.html#page/4" target="_blank" rel="noopener" style="position:relative;display:block;aspect-ratio:16/9;overflow:hidden;border-radius:4px;background:#65466e;color:#fff;text-decoration:none;border:1px solid #65466e33;transition:transform .25s,box-shadow .25s">
+          <img src="media/articles/serotine4_1.webp" alt="" loading="lazy" width="1920" height="1080" style="position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover">
           <div style="position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:14px 16px;text-shadow:0 1px 3px #000c,0 2px 12px #000a">
             <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase">
               <span style="background:#b1ed4e;color:#374620;padding:4px 8px;border-radius:2px;text-shadow:none">Article</span>
@@ -288,8 +293,8 @@
             </div>
           </div>
         </a>
-        <a class="art-card" data-topic="astrophysique" data-author="Duchêne Léo" href="https://heyzine.com/flip-book/5edd108961.html#page/16" target="_blank" rel="noopener" style="position:relative;display:block;aspect-ratio:16/10;overflow:hidden;border-radius:4px;background:#65466e;color:#fff;text-decoration:none;border:1px solid #65466e33;transition:transform .25s,box-shadow .25s">
-          <img src="media/articles/serotine4_2.webp" alt="" loading="lazy" style="position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover">
+        <a class="art-card" data-topic="astrophysique" data-author="Duchêne Léo" href="https://serotine-webzine.aflip.in/serotine4.html#page/16" target="_blank" rel="noopener" style="position:relative;display:block;aspect-ratio:16/9;overflow:hidden;border-radius:4px;background:#65466e;color:#fff;text-decoration:none;border:1px solid #65466e33;transition:transform .25s,box-shadow .25s">
+          <img src="media/articles/serotine4_2.webp" alt="" loading="lazy" width="1920" height="1080" style="position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover">
           <div style="position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:14px 16px;text-shadow:0 1px 3px #000c,0 2px 12px #000a">
             <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase">
               <span style="background:#b1ed4e;color:#374620;padding:4px 8px;border-radius:2px;text-shadow:none">7 Merveilles</span>
@@ -302,8 +307,8 @@
             </div>
           </div>
         </a>
-        <a class="art-card" data-topic="astrophysique" data-author="Daveau Quentin" href="https://heyzine.com/flip-book/5edd108961.html#page/20" target="_blank" rel="noopener" style="position:relative;display:block;aspect-ratio:16/10;overflow:hidden;border-radius:4px;background:#65466e;color:#fff;text-decoration:none;border:1px solid #65466e33;transition:transform .25s,box-shadow .25s">
-          <img src="media/articles/serotine4_3.webp" alt="" loading="lazy" style="position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover">
+        <a class="art-card" data-topic="astrophysique" data-author="Daveau Quentin" href="https://serotine-webzine.aflip.in/serotine4.html#page/20" target="_blank" rel="noopener" style="position:relative;display:block;aspect-ratio:16/9;overflow:hidden;border-radius:4px;background:#65466e;color:#fff;text-decoration:none;border:1px solid #65466e33;transition:transform .25s,box-shadow .25s">
+          <img src="media/articles/serotine4_3.webp" alt="" loading="lazy" width="1920" height="1080" style="position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover">
           <div style="position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:14px 16px;text-shadow:0 1px 3px #000c,0 2px 12px #000a">
             <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase">
               <span style="background:#b1ed4e;color:#374620;padding:4px 8px;border-radius:2px;text-shadow:none">Article</span>
@@ -316,8 +321,8 @@
             </div>
           </div>
         </a>
-        <a class="art-card" data-topic="sociologie" data-author="Daveau Quentin" href="https://heyzine.com/flip-book/d5c17bee9a.html#page/4" target="_blank" rel="noopener" style="position:relative;display:block;aspect-ratio:16/10;overflow:hidden;border-radius:4px;background:#65466e;color:#fff;text-decoration:none;border:1px solid #65466e33;transition:transform .25s,box-shadow .25s">
-          <img src="media/articles/serotine3_1.webp" alt="" loading="lazy" style="position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover">
+        <a class="art-card" data-topic="sociologie" data-author="Daveau Quentin" href="https://serotine-webzine.aflip.in/serotine3.html#page/4" target="_blank" rel="noopener" style="position:relative;display:block;aspect-ratio:16/9;overflow:hidden;border-radius:4px;background:#65466e;color:#fff;text-decoration:none;border:1px solid #65466e33;transition:transform .25s,box-shadow .25s">
+          <img src="media/articles/serotine3_1.webp" alt="" loading="lazy" width="1920" height="1080" style="position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover">
           <div style="position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:14px 16px;text-shadow:0 1px 3px #000c,0 2px 12px #000a">
             <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase">
               <span style="background:#b1ed4e;color:#374620;padding:4px 8px;border-radius:2px;text-shadow:none">Article</span>
@@ -330,8 +335,8 @@
             </div>
           </div>
         </a>
-        <a class="art-card" data-topic="astrophysique" data-author="Amaëline" href="https://heyzine.com/flip-book/d5c17bee9a.html#page/12" target="_blank" rel="noopener" style="position:relative;display:block;aspect-ratio:16/10;overflow:hidden;border-radius:4px;background:#65466e;color:#fff;text-decoration:none;border:1px solid #65466e33;transition:transform .25s,box-shadow .25s">
-          <img src="media/articles/serotine3_2.webp" alt="" loading="lazy" style="position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover">
+        <a class="art-card" data-topic="astrophysique" data-author="Amaëline" href="https://serotine-webzine.aflip.in/serotine3.html#page/12" target="_blank" rel="noopener" style="position:relative;display:block;aspect-ratio:16/9;overflow:hidden;border-radius:4px;background:#65466e;color:#fff;text-decoration:none;border:1px solid #65466e33;transition:transform .25s,box-shadow .25s">
+          <img src="media/articles/serotine3_2.webp" alt="" loading="lazy" width="1920" height="1080" style="position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover">
           <div style="position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:14px 16px;text-shadow:0 1px 3px #000c,0 2px 12px #000a">
             <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase">
               <span style="background:#b1ed4e;color:#374620;padding:4px 8px;border-radius:2px;text-shadow:none">Poésie</span>
@@ -344,8 +349,8 @@
             </div>
           </div>
         </a>
-        <a class="art-card" data-topic="psychologie" data-author="Bacquet Isaora" href="https://heyzine.com/flip-book/d5c17bee9a.html#page/15" target="_blank" rel="noopener" style="position:relative;display:block;aspect-ratio:16/10;overflow:hidden;border-radius:4px;background:#65466e;color:#fff;text-decoration:none;border:1px solid #65466e33;transition:transform .25s,box-shadow .25s">
-          <img src="media/articles/serotine3_3.webp" alt="" loading="lazy" style="position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover">
+        <a class="art-card" data-topic="psychologie" data-author="Bacquet Isaora" href="https://serotine-webzine.aflip.in/serotine3.html#page/15" target="_blank" rel="noopener" style="position:relative;display:block;aspect-ratio:16/9;overflow:hidden;border-radius:4px;background:#65466e;color:#fff;text-decoration:none;border:1px solid #65466e33;transition:transform .25s,box-shadow .25s">
+          <img src="media/articles/serotine3_3.webp" alt="" loading="lazy" width="1920" height="1080" style="position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover">
           <div style="position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:14px 16px;text-shadow:0 1px 3px #000c,0 2px 12px #000a">
             <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase">
               <span style="background:#b1ed4e;color:#374620;padding:4px 8px;border-radius:2px;text-shadow:none">Article</span>
@@ -358,8 +363,8 @@
             </div>
           </div>
         </a>
-        <a class="art-card" data-topic="physique" data-author="Pillot Hector" href="https://heyzine.com/flip-book/5f6791f646.html#page/4" target="_blank" rel="noopener" style="position:relative;display:block;aspect-ratio:16/10;overflow:hidden;border-radius:4px;background:#65466e;color:#fff;text-decoration:none;border:1px solid #65466e33;transition:transform .25s,box-shadow .25s">
-          <img src="media/articles/serotine2_1.webp" alt="" loading="lazy" style="position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover">
+        <a class="art-card" data-topic="physique" data-author="Pillot Hector" href="https://serotine-webzine.aflip.in/serotine2.html#page/4" target="_blank" rel="noopener" style="position:relative;display:block;aspect-ratio:16/9;overflow:hidden;border-radius:4px;background:#65466e;color:#fff;text-decoration:none;border:1px solid #65466e33;transition:transform .25s,box-shadow .25s">
+          <img src="media/articles/serotine2_1.webp" alt="" loading="lazy" width="1920" height="1080" style="position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover">
           <div style="position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:14px 16px;text-shadow:0 1px 3px #000c,0 2px 12px #000a">
             <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase">
               <span style="background:#b1ed4e;color:#374620;padding:4px 8px;border-radius:2px;text-shadow:none">Article</span>
@@ -372,8 +377,8 @@
             </div>
           </div>
         </a>
-        <a class="art-card" data-topic="" data-author="Bosse Léo" href="https://heyzine.com/flip-book/5f6791f646.html#page/16" target="_blank" rel="noopener" style="position:relative;display:block;aspect-ratio:16/10;overflow:hidden;border-radius:4px;background:#65466e;color:#fff;text-decoration:none;border:1px solid #65466e33;transition:transform .25s,box-shadow .25s">
-          <img src="media/articles/serotine1_2.webp" alt="" loading="lazy" style="position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover">
+        <a class="art-card" data-topic="" data-author="Bosse Léo" href="https://serotine-webzine.aflip.in/serotine2.html#page/16" target="_blank" rel="noopener" style="position:relative;display:block;aspect-ratio:16/9;overflow:hidden;border-radius:4px;background:#65466e;color:#fff;text-decoration:none;border:1px solid #65466e33;transition:transform .25s,box-shadow .25s">
+          <img src="media/articles/serotine1_2.webp" alt="" loading="lazy" width="1920" height="1080" style="position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover">
           <div style="position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:14px 16px;text-shadow:0 1px 3px #000c,0 2px 12px #000a">
             <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase">
               <span style="background:#b1ed4e;color:#374620;padding:4px 8px;border-radius:2px;text-shadow:none">Jeu</span>
@@ -386,8 +391,8 @@
             </div>
           </div>
         </a>
-        <a class="art-card" data-topic="astrophysique" data-author="Gay Charley" href="https://heyzine.com/flip-book/5f6791f646.html#page/18" target="_blank" rel="noopener" style="position:relative;display:block;aspect-ratio:16/10;overflow:hidden;border-radius:4px;background:#65466e;color:#fff;text-decoration:none;border:1px solid #65466e33;transition:transform .25s,box-shadow .25s">
-          <img src="media/articles/serotine2_2.webp" alt="" loading="lazy" style="position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover">
+        <a class="art-card" data-topic="astrophysique" data-author="Gay Charley" href="https://serotine-webzine.aflip.in/serotine2.html#page/18" target="_blank" rel="noopener" style="position:relative;display:block;aspect-ratio:16/9;overflow:hidden;border-radius:4px;background:#65466e;color:#fff;text-decoration:none;border:1px solid #65466e33;transition:transform .25s,box-shadow .25s">
+          <img src="media/articles/serotine2_2.webp" alt="" loading="lazy" width="1920" height="1080" style="position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover">
           <div style="position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:14px 16px;text-shadow:0 1px 3px #000c,0 2px 12px #000a">
             <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase">
               <span style="background:#b1ed4e;color:#374620;padding:4px 8px;border-radius:2px;text-shadow:none">Article</span>
@@ -400,8 +405,8 @@
             </div>
           </div>
         </a>
-        <a class="art-card" data-topic="psychologie" data-author="Bacquet Isaora" href="https://heyzine.com/flip-book/78d38fd9ec.html#page/4" target="_blank" rel="noopener" style="position:relative;display:block;aspect-ratio:16/10;overflow:hidden;border-radius:4px;background:#65466e;color:#fff;text-decoration:none;border:1px solid #65466e33;transition:transform .25s,box-shadow .25s">
-          <img src="media/articles/serotine1_1.webp" alt="" loading="lazy" style="position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover">
+        <a class="art-card" data-topic="psychologie" data-author="Bacquet Isaora" href="https://serotine-webzine.aflip.in/serotine1.html#page/4" target="_blank" rel="noopener" style="position:relative;display:block;aspect-ratio:16/9;overflow:hidden;border-radius:4px;background:#65466e;color:#fff;text-decoration:none;border:1px solid #65466e33;transition:transform .25s,box-shadow .25s">
+          <img src="media/articles/serotine1_1.webp" alt="" loading="lazy" width="1920" height="1080" style="position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover">
           <div style="position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:14px 16px;text-shadow:0 1px 3px #000c,0 2px 12px #000a">
             <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase">
               <span style="background:#b1ed4e;color:#374620;padding:4px 8px;border-radius:2px;text-shadow:none">Article</span>
@@ -414,8 +419,8 @@
             </div>
           </div>
         </a>
-        <a class="art-card" data-topic="" data-author="Bosse Léo" href="https://heyzine.com/flip-book/78d38fd9ec.html#page/16" target="_blank" rel="noopener" style="position:relative;display:block;aspect-ratio:16/10;overflow:hidden;border-radius:4px;background:#65466e;color:#fff;text-decoration:none;border:1px solid #65466e33;transition:transform .25s,box-shadow .25s">
-          <img src="media/articles/serotine1_2.webp" alt="" loading="lazy" style="position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover">
+        <a class="art-card" data-topic="" data-author="Bosse Léo" href="https://serotine-webzine.aflip.in/serotine1.html#page/16" target="_blank" rel="noopener" style="position:relative;display:block;aspect-ratio:16/9;overflow:hidden;border-radius:4px;background:#65466e;color:#fff;text-decoration:none;border:1px solid #65466e33;transition:transform .25s,box-shadow .25s">
+          <img src="media/articles/serotine1_2.webp" alt="" loading="lazy" width="1920" height="1080" style="position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover">
           <div style="position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:14px 16px;text-shadow:0 1px 3px #000c,0 2px 12px #000a">
             <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase">
               <span style="background:#b1ed4e;color:#374620;padding:4px 8px;border-radius:2px;text-shadow:none">Jeu</span>
@@ -428,8 +433,8 @@
             </div>
           </div>
         </a>
-        <a class="art-card" data-topic="biologie" data-author="Gachod Pierre" href="https://heyzine.com/flip-book/78d38fd9ec.html#page/18" target="_blank" rel="noopener" style="position:relative;display:block;aspect-ratio:16/10;overflow:hidden;border-radius:4px;background:#65466e;color:#fff;text-decoration:none;border:1px solid #65466e33;transition:transform .25s,box-shadow .25s">
-          <img src="media/articles/serotine1_3.webp" alt="" loading="lazy" style="position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover">
+        <a class="art-card" data-topic="biologie" data-author="Gachod Pierre" href="https://serotine-webzine.aflip.in/serotine1.html#page/18" target="_blank" rel="noopener" style="position:relative;display:block;aspect-ratio:16/9;overflow:hidden;border-radius:4px;background:#65466e;color:#fff;text-decoration:none;border:1px solid #65466e33;transition:transform .25s,box-shadow .25s">
+          <img src="media/articles/serotine1_3.webp" alt="" loading="lazy" width="1920" height="1080" style="position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover">
           <div style="position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:14px 16px;text-shadow:0 1px 3px #000c,0 2px 12px #000a">
             <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase">
               <span style="background:#b1ed4e;color:#374620;padding:4px 8px;border-radius:2px;text-shadow:none">Article</span>
@@ -491,39 +496,39 @@
           <a class="issue-link" href="https://serotine-webzine.aflip.in/serotine8.html" target="_blank" rel="noopener" style="text-decoration:none;color:#65466e;display:block;flex:1 0 110px;min-width:110px;scroll-snap-align:start">
             <img src="media/serotine8.webp" alt="Couverture du numéro 8" loading="lazy" style="display:block;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:4px;border:1px solid #65466e">
             <p style="margin:8px 0 0;font-weight:700;font-size:13px">N° 8 · Nov. 2026</p>
-            <p style="margin:0;font-size:12px;color:#65466e">Saison 2</p>
+            <p style="margin:0;font-size:12px;color:#65466e">Saison 3</p>
           </a>
-          <a class="issue-link" href="https://serotine-webzine.aflip.in/ddd744c837.html" target="_blank" rel="noopener" style="text-decoration:none;color:#65466e;display:block;flex:1 0 110px;min-width:110px;scroll-snap-align:start">
+          <a class="issue-link" href="https://serotine-webzine.aflip.in/serotine7.html" target="_blank" rel="noopener" style="text-decoration:none;color:#65466e;display:block;flex:1 0 110px;min-width:110px;scroll-snap-align:start">
             <img src="media/serotine7.webp" alt="Couverture du numéro 7" loading="lazy" style="display:block;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:4px;border:1px solid #65466e">
             <p style="margin:8px 0 0;font-weight:700;font-size:13px">N° 7 · Sept. 2026</p>
             <p style="margin:0;font-size:12px;color:#65466e">Saison 2</p>
           </a>
-          <a class="issue-link" href="https://serotine-webzine.aflip.in/907e4e9b03.html" target="_blank" rel="noopener" style="text-decoration:none;color:#65466e;display:block;flex:1 0 110px;min-width:110px;scroll-snap-align:start">
+          <a class="issue-link" href="https://serotine-webzine.aflip.in/serotine6.html" target="_blank" rel="noopener" style="text-decoration:none;color:#65466e;display:block;flex:1 0 110px;min-width:110px;scroll-snap-align:start">
             <img src="media/serotine6.webp" alt="Couverture du numéro 6" loading="lazy" style="display:block;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:4px;border:1px solid #65466e">
             <p style="margin:8px 0 0;font-weight:700;font-size:13px">N° 6 · Juil. 2026</p>
             <p style="margin:0;font-size:12px;color:#65466e">Saison 2</p>
           </a>
-          <a class="issue-link" href="https://heyzine.com/flip-book/c5bd9067c1.html" target="_blank" rel="noopener" style="text-decoration:none;color:#65466e;display:block;flex:1 0 110px;min-width:110px;scroll-snap-align:start">
+          <a class="issue-link" href="https://serotine-webzine.aflip.in/serotine5.html" target="_blank" rel="noopener" style="text-decoration:none;color:#65466e;display:block;flex:1 0 110px;min-width:110px;scroll-snap-align:start">
             <img src="media/serotine5.webp" alt="Couverture du numéro 5" loading="lazy" style="display:block;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:4px;border:1px solid #65466e">
             <p style="margin:8px 0 0;font-weight:700;font-size:13px">N° 5 · Mai 2026</p>
             <p style="margin:0;font-size:12px;color:#65466e">Saison 2</p>
           </a>
-          <a class="issue-link" href="https://heyzine.com/flip-book/5edd108961.html" target="_blank" rel="noopener" style="text-decoration:none;color:#65466e;display:block;flex:1 0 110px;min-width:110px;scroll-snap-align:start">
+          <a class="issue-link" href="https://serotine-webzine.aflip.in/serotine4.html" target="_blank" rel="noopener" style="text-decoration:none;color:#65466e;display:block;flex:1 0 110px;min-width:110px;scroll-snap-align:start">
             <img src="media/serotine4.webp" alt="Couverture du numéro 4" loading="lazy" style="display:block;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:4px;border:1px solid #65466e">
             <p style="margin:8px 0 0;font-weight:700;font-size:13px">N° 4 · Mars 2026</p>
             <p style="margin:0;font-size:12px;color:#65466e">Saison 1</p>
           </a>
-          <a class="issue-link" href="https://heyzine.com/flip-book/d5c17bee9a.html" target="_blank" rel="noopener" style="text-decoration:none;color:#65466e;display:block;flex:1 0 110px;min-width:110px;scroll-snap-align:start">
+          <a class="issue-link" href="https://serotine-webzine.aflip.in/serotine3.html" target="_blank" rel="noopener" style="text-decoration:none;color:#65466e;display:block;flex:1 0 110px;min-width:110px;scroll-snap-align:start">
             <img src="media/serotine3.webp" alt="Couverture du numéro 3" loading="lazy" style="display:block;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:4px;border:1px solid #65466e">
             <p style="margin:8px 0 0;font-weight:700;font-size:13px">N° 3 · Févr. 2026</p>
             <p style="margin:0;font-size:12px;color:#65466e">Saison 1</p>
           </a>
-          <a class="issue-link" href="https://heyzine.com/flip-book/5f6791f646.html" target="_blank" rel="noopener" style="text-decoration:none;color:#65466e;display:block;flex:1 0 110px;min-width:110px;scroll-snap-align:start">
+          <a class="issue-link" href="https://serotine-webzine.aflip.in/serotine2.html" target="_blank" rel="noopener" style="text-decoration:none;color:#65466e;display:block;flex:1 0 110px;min-width:110px;scroll-snap-align:start">
             <img src="media/serotine2.webp" alt="Couverture du numéro 2" loading="lazy" style="display:block;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:4px;border:1px solid #65466e">
             <p style="margin:8px 0 0;font-weight:700;font-size:13px">N° 2 · Déc. 2025</p>
             <p style="margin:0;font-size:12px;color:#65466e">Saison 1</p>
           </a>
-          <a class="issue-link" href="https://heyzine.com/flip-book/78d38fd9ec.html" target="_blank" rel="noopener" style="text-decoration:none;color:#65466e;display:block;flex:1 0 110px;min-width:110px;scroll-snap-align:start">
+          <a class="issue-link" href="https://serotine-webzine.aflip.in/serotine1.html" target="_blank" rel="noopener" style="text-decoration:none;color:#65466e;display:block;flex:1 0 110px;min-width:110px;scroll-snap-align:start">
             <img src="media/serotine1.webp" alt="Couverture du numéro 1" loading="lazy" style="display:block;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:4px;border:1px solid #65466e">
             <p style="margin:8px 0 0;font-weight:700;font-size:13px">N° 1 · Nov. 2025</p>
             <p style="margin:0;font-size:12px;color:#65466e">Saison 1</p>
@@ -557,17 +562,22 @@
         
         <figure class="camembert">
           <figcaption>Où vont vos dons</figcaption>
-          <svg viewBox="-75 0 615 320" role="img" aria-label="Répartition des dons : hébergement (96 €) 50 %, frais de fonctionnement 25 %, développement 25 %">
-            <g class="part"><path d="M252 160V265A105 105 0 0 1 252 55Z" fill="#b1ed4e"/><text x="199" y="172" text-anchor="middle" fill="#302135" font-weight="700">50 %</text>
-              <polyline points="200 125 165 40 135 40" fill="none" stroke="#a99aad" stroke-width="1.5"/><circle cx="200" cy="125" r="5" fill="#fff"/>
-              <path d="M-60 33l7 7-7 7-7-7z" fill="#b1ed4e"/><text x="130" y="45" text-anchor="end" fill="#fff">Hébergement (96 €)</text><path d="M-50 53H130" stroke="#b1ed4e" stroke-width="2"/></g>
-            <g class="part"><path d="M266 154V49A105 105 0 0 1 371 154Z" fill="#db9ced"/><text x="308" y="124" text-anchor="middle" fill="#302135" font-weight="700">25 %</text>
-              <polyline points="322 90 355 40 380 40" fill="none" stroke="#a99aad" stroke-width="1.5"/><circle cx="322" cy="90" r="5" fill="#fff"/>
-              <path d="M387 33l7 7-7 7-7-7z" fill="#db9ced"/><text x="397" y="45" text-anchor="start" fill="#fff">Fonctionnement</text><path d="M397 53H535" stroke="#db9ced" stroke-width="2"/></g>
-            <g class="part"><path d="M266 166H371A105 105 0 0 1 266 271Z" fill="#edaf55"/><text x="308" y="208" text-anchor="middle" fill="#302135" font-weight="700">25 %</text>
-              <polyline points="322 235 355 285 380 285" fill="none" stroke="#a99aad" stroke-width="1.5"/><circle cx="322" cy="235" r="5" fill="#fff"/>
-              <path d="M387 278l7 7-7 7-7-7z" fill="#edaf55"/><text x="397" y="290" text-anchor="start" fill="#fff">Développement</text><path d="M397 298H535" stroke="#edaf55" stroke-width="2"/></g>
+          <svg viewBox="-80 0 635 320" role="group" aria-label="Répartition des dons : hébergement (96 €) 50 %, frais de fonctionnement 25 %, développement 25 %">
+            <g class="part" tabindex="0" role="button" aria-label="Hébergement : 50 %" data-nom="Hébergement" data-pct="50" style="--dx:-12px;--dy:0px"><path d="M252 160V265A105 105 0 0 1 252 55Z" fill="#b1ed4e"/><text x="199" y="172" text-anchor="middle" fill="#302135" font-weight="700">50 %</text>
+              <g class="etiquette"><polyline points="200 125 165 40 135 40" fill="none" stroke="#a99aad" stroke-width="1.5"/><circle cx="200" cy="125" r="5" fill="#fff"/>
+              <path d="M128 33l7 7-7 7-7-7z" fill="#b1ed4e"/><text x="118" y="45" text-anchor="end" fill="#fff">Hébergement (96 €)</text><path d="M-62 53H118" stroke="#b1ed4e" stroke-width="2"/></g></g>
+            <g class="part" tabindex="0" role="button" aria-label="Fonctionnement : 25 %" data-nom="Fonctionnement" data-pct="25" style="--dx:9px;--dy:-9px"><path d="M266 154V49A105 105 0 0 1 371 154Z" fill="#db9ced"/><text x="308" y="124" text-anchor="middle" fill="#302135" font-weight="700">25 %</text>
+              <g class="etiquette"><polyline points="322 90 355 40 380 40" fill="none" stroke="#a99aad" stroke-width="1.5"/><circle cx="322" cy="90" r="5" fill="#fff"/>
+              <path d="M387 33l7 7-7 7-7-7z" fill="#db9ced"/><text x="397" y="45" text-anchor="start" fill="#fff">Fonctionnement</text><path d="M397 53H535" stroke="#db9ced" stroke-width="2"/></g></g>
+            <g class="part" tabindex="0" role="button" aria-label="Développement : 25 %" data-nom="Développement" data-pct="25" style="--dx:9px;--dy:9px"><path d="M266 166H371A105 105 0 0 1 266 271Z" fill="#edaf55"/><text x="308" y="208" text-anchor="middle" fill="#302135" font-weight="700">25 %</text>
+              <g class="etiquette"><polyline points="322 235 355 285 380 285" fill="none" stroke="#a99aad" stroke-width="1.5"/><circle cx="322" cy="235" r="5" fill="#fff"/>
+              <path d="M387 278l7 7-7 7-7-7z" fill="#edaf55"/><text x="397" y="290" text-anchor="start" fill="#fff">Développement</text><path d="M397 298H535" stroke="#edaf55" stroke-width="2"/></g></g>
           </svg>
+          <ul class="legende" aria-hidden="true">
+            <li data-i="0" style="--c:#b1ed4e">Hébergement (96 €)</li>
+            <li data-i="1" style="--c:#db9ced">Fonctionnement</li>
+            <li data-i="2" style="--c:#edaf55">Développement</li>
+          </ul>
         </figure>
       </div>
     </section>
@@ -678,6 +688,40 @@
       box.querySelector('.jauge-curseur').style.left = pct;
       box.hidden = false;
     }).catch(() => {});
+  </script>
+  <script>
+    // ── Camembert des dons : survol, clavier, toucher ─────────────
+    (function () {
+      const fig = document.querySelector('.camembert');
+      const svg = fig.querySelector('svg');
+      const parts = [...fig.querySelectorAll('.part')];
+      const items = [...fig.querySelectorAll('.legende li')];
+      
+      function montrer(i) {
+        fig.classList.toggle('choix', i >= 0);
+        [parts, items].forEach(l => l.forEach((el, k) => el.classList.toggle('actif', k === i)));
+      }
+
+      [parts, items].forEach(l => l.forEach((el, i) => {
+        el.addEventListener('pointerenter', () => montrer(i));
+        el.addEventListener('click', () => montrer(i));
+        el.addEventListener('focus', () => montrer(i));
+        el.addEventListener('blur', () => montrer(-1));
+      }));
+      fig.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') montrer(-1); });
+
+      const etroit = window.matchMedia('(max-width: 600px)');
+      const cadrer = () => svg.setAttribute('viewBox', etroit.matches ? '130 28 262 262' : '-80 0 635 320');
+      etroit.addEventListener('change', cadrer);
+      cadrer();
+
+      if ('IntersectionObserver' in window) {
+        fig.classList.add('attente');
+        new IntersectionObserver((e, o) => {
+          if (e[0].isIntersecting) { fig.classList.remove('attente'); o.disconnect(); }
+        }, { threshold: .35 }).observe(fig);
+      }
+    })();
   </script>
   <script src="components.js"></script>
   <script src="grain.js"></script>

@@ -144,7 +144,7 @@ body::after{content:"";position:fixed;inset:0;z-index:9999;pointer-events:none;o
 .site-footer .nl-form input[type=email]{border-color:#fff}
 .site-footer .nl-form button{background:#b1ed4e;border-color:#b1ed4e;color:#374620}
 .site-footer .nl-form button:hover{background:#fff;border-color:#fff}
-.justifie p{text-align:justify;hyphens:auto}
+.justifie p{text-align:justify}
 .justifie>p{max-width:none!important}
 
 /* ── Jauge des dons ── */
@@ -161,5 +161,24 @@ body::after{content:"";position:fixed;inset:0;z-index:9999;pointer-events:none;o
 .camembert{margin:0;min-width:0}
 .camembert figcaption{text-align:center;font-weight:700;font-size:18px;margin-bottom:12px}
 .camembert svg{display:block;width:100%;max-width:560px;margin:0 auto;font:17px Verdana,Geneva,Tahoma,sans-serif}
+.part{cursor:pointer;outline:none}
+.part>path,.part>text{transition:transform .35s cubic-bezier(.34,1.56,.64,1),opacity .25s;transform-origin:259px 160px}
+.part .etiquette{transition:opacity .25s}
+.camembert.choix .part:not(.actif)>*{opacity:.6}
+.part.actif>path,.part.actif>text{transform:translate(var(--dx),var(--dy))}
+.part.actif>path{filter:drop-shadow(0 6px 10px #0008)}
+.part:focus-visible>path{stroke:#fff;stroke-width:3}
+.part.actif .etiquette text{font-weight:700}
+.attente .part>path,.attente .part>text{opacity:0;transform:scale(.6) rotate(-40deg)}
+.legende{display:none;list-style:none;margin:12px 0 0;padding:0}
+.legende li{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 12px;border-bottom:2px solid var(--c);font-size:15px;cursor:pointer}
+.legende li::before{content:"";width:10px;height:10px;background:var(--c);transform:rotate(45deg)}
+.legende li.actif{background:#ffffff1a;font-weight:700}
+@media(max-width:600px){.camembert .etiquette{display:none}.camembert svg{max-width:280px}.legende{display:block}}
+@media(prefers-reduced-motion:reduce){.part>path,.part>text{transition:none}}
 .nl-msg{flex-basis:100%;margin:0;font-size:14px;font-weight:700}
 .nl-msg:empty{display:none}
+@media(max-width:400px){.art-card>div{padding:10px 12px!important}.art-card h3{font-size:14px!important;padding:4px 8px!important}.art-card p{font-size:12px!important;padding:3px 8px!important}}
+
+/* Pas de césure automatique */
+*{hyphens:none!important;-webkit-hyphens:none!important}

@@ -14,11 +14,13 @@ Génère l'ensemble du site :
   5. Génère sitemap.xml
   6. Met à jour comite/index.html depuis membres.csv
 
-Issue metadata (ISSUE_META) and member CSV path are the only things to update
-when adding a new issue or new members.
+Pour ajouter un numéro : une ligne dans data/numeros.csv (numéro, saison, date,
+couverture, lien de lecture) puis les articles dans data/articles.csv.
+Pour ajouter un membre : une ligne dans data/membres.csv.
 """
 
 import csv
+import json
 import os
 import re
 import sys
@@ -38,19 +40,18 @@ SITEMAP_FILE = "sitemap.xml"
 PAGE_404     = "404.html"
 COMITE_FILE  = "comite/index.html"
 SITE_URL     = "https://serotine.fr"
-OG_IMAGE     = f"{SITE_URL}/media/serotine_logo.png"
+OG_IMAGE     = f"{SITE_URL}/media/og-serotine.jpg"     # image de partage par défaut (1200x630)
+MONTH_NUM = {"Janvier": 1, "Février": 2, "Mars": 3, "Avril": 4, "Mai": 5, "Juin": 6, "Juillet": 7,
+             "Août": 8, "Septembre": 9, "Octobre": 10, "Novembre": 11, "Décembre": 12}
 
-# Issue metadata: issue number → (cover image, heyzine base URL, date label)
-ISSUE_META = {
-    8: ("media/serotine8.webp", "https://serotine-webzine.aflip.in/serotine8.html",  "Novembre 2026"),
-    7: ("media/serotine7.webp", "https://serotine-webzine.aflip.in/ddd744c837.html",  "Septembre 2026"),
-    6: ("media/serotine6.webp", "https://serotine-webzine.aflip.in/907e4e9b03.html",  "Juillet 2026"),
-    5: ("media/serotine5.webp", "https://heyzine.com/flip-book/c5bd9067c1.html",  "Mai 2026"),
-    4: ("media/serotine4.webp", "https://heyzine.com/flip-book/5edd108961.html", "Mars 2026"),
-    3: ("media/serotine3.webp", "https://heyzine.com/flip-book/d5c17bee9a.html",  "Février 2026"),
-    2: ("media/serotine2.webp", "https://heyzine.com/flip-book/5f6791f646.html",  "Décembre 2025"),
-    1: ("media/serotine1.webp", "https://heyzine.com/flip-book/78d38fd9ec.html",  "Novembre 2025"),
-}
+ISSUES_CSV = "data/numeros.csv"
+DEFAULT_READ_URL = "https://serotine-webzine.aflip.in/serotine{n}.html"   # si la colonne « lien » est vide
+
+# Rempli par load_issues() depuis data/numeros.csv :
+#   ISSUE_META[numéro]   = (image de couverture, lien de lecture, date « Novembre 2026 »)
+#   ISSUE_SEASON[numéro] = numéro de saison
+ISSUE_META: dict[int, tuple[str, str, str]] = {}
+ISSUE_SEASON: dict[int, int] = {}
 
 TOPIC_LABELS = {
     "astrophysique": "Astrophysique",
@@ -89,6 +90,50 @@ TYPE_CSS = {
 TAG_CSS = {**TOPIC_CSS, **TYPE_CSS}
 
 FIELDS = ["id", "title", "author", "topic", "type", "issue", "issueLabel", "href", "season", "image"]
+
+
+# ══════════════════════════════════════════════
+#  0. CSV LOADER (numéros)
+# ══════════════════════════════════════════════
+
+def load_issues(csv_path: str) -> None:
+    """Charge data/numeros.csv (numero, saison, date, couverture, lien) dans ISSUE_META / ISSUE_SEASON."""
+    ISSUE_META.clear()
+    ISSUE_SEASON.clear()
+    if not os.path.exists(csv_path):
+        print(f"Erreur : fichier introuvable : {csv_path}")
+        sys.exit(1)
+    warnings = []
+    with open(csv_path, newline="", encoding="utf-8") as f:
+        for line_num, row in enumerate(csv.DictReader(f, skipinitialspace=True), start=2):
+            row = {k: (v or "").strip() for k, v in row.items() if k}
+            try:
+                n = int(row.get("numero", ""))
+            except ValueError:
+                warnings.append(f"  ⚠  numeros.csv ligne {line_num}: numéro invalide '{row.get('numero')}' — ignorée.")
+                continue
+            if n in ISSUE_META:
+                warnings.append(f"  ⚠  numeros.csv ligne {line_num}: numéro {n} en double — ignorée.")
+                continue
+            try:
+                saison = int(row.get("saison", ""))
+            except ValueError:
+                saison = (n - 1) // 4 + 1
+                warnings.append(f"  ⚠  numeros.csv numéro {n}: saison absente, déduite = {saison}.")
+            date_lbl, cover, url = row.get("date", ""), row.get("couverture", ""), row.get("lien", "")
+            if not url:   # lien de lecture par défaut : toujours le même modèle
+                url = DEFAULT_READ_URL.format(n=n)
+            if not date_lbl:
+                warnings.append(f"  ⚠  numeros.csv numéro {n}: date vide.")
+            if not url.startswith("http"):
+                warnings.append(f"  ⚠  numeros.csv numéro {n}: lien de lecture absent ou invalide '{url}'.")
+            if not cover or not os.path.exists(cover):
+                warnings.append(f"  ⚠  numeros.csv numéro {n}: couverture introuvable '{cover}'.")
+            ISSUE_META[n] = (cover, url, date_lbl)
+            ISSUE_SEASON[n] = saison
+    for w in warnings:
+        print(w)
+    print(f"  ✓ {len(ISSUE_META)} numéros chargés ({csv_path}).")
 
 
 # ══════════════════════════════════════════════
@@ -139,9 +184,17 @@ def load_articles(csv_path: str) -> list[dict]:
                 try:
                     art["season"] = int(art["season"])
                 except ValueError:
-                    art["season"] = (art["issue"] - 1) // 4 + 1
+                    art["season"] = issue_season(art["issue"])
             else:
-                art["season"] = (art["issue"] - 1) // 4 + 1
+                art["season"] = issue_season(art["issue"])
+
+            # Libellé du numéro : déduit de numeros.csv si la colonne issueLabel est vide
+            if not art["issueLabel"] and art["issue"] in ISSUE_META:
+                art["issueLabel"] = f"#{art['issue']} · {ISSUE_META[art['issue']][2]}"
+            if art["issue"] not in ISSUE_META:
+                warnings.append(
+                    f"  ⚠  Ligne {line_num} (id='{art['id']}'): numéro {art['issue']} absent de {ISSUES_CSV}."
+                )
 
             for field in ("title", "author", "href", "topic", "type"):
                 if not art[field]:
@@ -149,10 +202,19 @@ def load_articles(csv_path: str) -> list[dict]:
                         f"  ⚠  Ligne {line_num} (id='{art['id']}'): champ '{field}' vide."
                     )
 
+            # Lien de lecture automatique : la colonne « page » ne contient que le numéro de page
+            # de début (ex. 6) ; l'adresse = lien du numéro (numeros.csv) + « #page/6 ».
+            # Une adresse complète (http…) reste acceptée pour les cas particuliers.
+            if re.fullmatch(r"\d+", art["href"]):
+                if art["issue"] in ISSUE_META:
+                    art["href"] = f"{ISSUE_META[art['issue']][1]}#page/{art['href']}"
+                else:
+                    art["href"] = DEFAULT_READ_URL.format(n=art["issue"]) + f"#page/{art['href']}"
+
             if art["href"] and not art["href"].startswith("http"):
                 warnings.append(
                     f"  ⚠  Ligne {line_num} (id='{art['id']}'): "
-                    f"href ne ressemble pas à une URL: '{art['href']}'"
+                    f"la colonne page doit être un numéro de page ou une URL: '{art['href']}'"
                 )
 
             if art["topic"] and art["topic"] not in TOPIC_LABELS:
@@ -199,6 +261,9 @@ def short_date(label: str) -> str:
         return f"{MONTHS_SHORT.get(parts[0], parts[0])} {parts[1]}"
     return label
 
+def issue_season(issue_num: int) -> int:
+    return ISSUE_SEASON.get(issue_num, (issue_num - 1) // 4 + 1)
+
 def issue_info(issue_num: int) -> tuple[str, str, str]:
     return ISSUE_META.get(issue_num, (f"media/serotine{issue_num}.webp", "#", ""))
 
@@ -227,8 +292,8 @@ def generate_cards_html(articles: list[dict]) -> str:
             f'{escape(TOPIC_LABELS.get(a["topic"], a["topic"]))}</span>'
         ) if a["topic"] else ""
         cards.append(f"""\
-        <a class="art-card" data-topic="{escape(a["topic"])}" data-author="{escape(a["author"])}" href="{escape(a["href"])}" target="_blank" rel="noopener" style="position:relative;display:block;aspect-ratio:16/10;overflow:hidden;border-radius:4px;background:#65466e;color:#fff;text-decoration:none;border:1px solid #65466e33;transition:transform .25s,box-shadow .25s">
-          <img src="{escape(img)}" alt="" loading="lazy" style="position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover">
+        <a class="art-card" data-topic="{escape(a["topic"])}" data-author="{escape(a["author"])}" href="{escape(a["href"])}" target="_blank" rel="noopener" style="position:relative;display:block;aspect-ratio:16/9;overflow:hidden;border-radius:4px;background:#65466e;color:#fff;text-decoration:none;border:1px solid #65466e33;transition:transform .25s,box-shadow .25s">
+          <img src="{escape(img)}" alt="" loading="lazy" width="1920" height="1080" style="position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover">
           <div style="position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:14px 16px;text-shadow:0 1px 3px #000c,0 2px 12px #000a">
             <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase">
               <span style="background:#b1ed4e;color:#374620;padding:4px 8px;border-radius:2px;text-shadow:none">{escape(TYPE_LABELS.get(a["type"], a["type"]))}</span>
@@ -248,7 +313,7 @@ def generate_archives_html(articles: list[dict]) -> str:
     items = []
     for n in issues:
         cover, base_url, date_lbl = issue_info(n)
-        season = (n - 1) // 4 + 1
+        season = issue_season(n)
         items.append(f"""\
           <a class="issue-link" href="{base_url}" target="_blank" rel="noopener" style="text-decoration:none;color:#65466e;display:block;flex:1 0 110px;min-width:110px;scroll-snap-align:start">
             <img src="{cover}" alt="Couverture du numéro {n}" loading="lazy" style="display:block;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:4px;border:1px solid #65466e">
@@ -276,6 +341,25 @@ def generate_article_html(article: dict) -> str:
     ) if article["topic"] else ""
     type_label = escape(TYPE_LABELS.get(article["type"], article["type"]))
 
+    _, _, date_lbl = issue_info(article["issue"])
+    label_parts = date_lbl.split()
+    iso = (f"{label_parts[1]}-{MONTH_NUM[label_parts[0]]:02d}"
+           if len(label_parts) == 2 and label_parts[0] in MONTH_NUM else "")
+    auteur = AUTHOR_NAMES.get(author_key(article["author"]), article["author"])
+    ld = {"@context": "https://schema.org", "@graph": [
+        {"@type": "Article", "headline": article["title"], "description": description,
+         "image": OG_IMAGE, "inLanguage": "fr", "mainEntityOfPage": page_url,
+         "author": {"@type": "Person", "name": auteur},
+         "publisher": {"@type": "Organization", "name": "Sérotine", "url": SITE_URL + "/",
+                       "logo": {"@type": "ImageObject", "url": f"{SITE_URL}/media/android-chrome-512x512.png"}},
+         **({"datePublished": iso} if iso else {}),
+         **({"articleSection": TOPIC_LABELS[article["topic"]]} if article["topic"] in TOPIC_LABELS else {})},
+        {"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Accueil", "item": SITE_URL + "/"},
+            {"@type": "ListItem", "position": 2, "name": article["title"], "item": page_url}]},
+    ]}
+    ld_html = '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False, separators=(",", ":")) + "</script>"
+
     return f"""\
 <!DOCTYPE html>
 <html lang="fr">
@@ -285,7 +369,9 @@ def generate_article_html(article: dict) -> str:
   <title>{title} — Sérotine</title>
   <meta name="description" content="{escape(description)}">
 
-  <link rel="icon" href="../../media/favicon.svg">
+  <link rel="icon" href="../../media/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../../media/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="../../media/apple-touch-icon.png">
   <link rel="canonical" href="{page_url}">
 
   <meta property="og:type"        content="article">
@@ -300,6 +386,8 @@ def generate_article_html(article: dict) -> str:
   <meta name="twitter:title"       content="{title} — Sérotine">
   <meta name="twitter:description" content="{escape(description)}">
   <meta name="twitter:image"       content="{OG_IMAGE}">
+
+  {ld_html}
 
   <link rel="stylesheet" href="../../css/serotine.css">
 </head>
@@ -317,7 +405,7 @@ def generate_article_html(article: dict) -> str:
       <h1 style="margin:0 0 12px;font-size:clamp(24px,4.5vw,38px);line-height:1.25;letter-spacing:-.01em">{title}</h1>
       <p style="margin:0;font-size:15px">Par {escape(article["author"])}</p>
     </header>
-    <img src="{img}" alt="" style="display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:4px;border:1px solid #65466e33;margin-bottom:28px">
+    <img src="{img}" alt="Illustration de l'article « {title} »" style="display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:4px;border:1px solid #65466e33;margin-bottom:28px">
     <a class="btn-primary" href="{escape(article["href"])}" target="_blank" rel="noopener" style="display:inline-flex;gap:10px;align-items:center;background:#65466e;color:#fff;padding:16px 24px;border-radius:4px;font-weight:700;font-size:15px;text-decoration:none;transition:transform .2s,box-shadow .2s">Lire l'article dans le webzine <span aria-hidden="true">→</span></a>
     <section aria-labelledby="coms" style="margin-top:56px;padding-top:28px;border-top:1px solid #65466e33">
       <h2 id="coms" style="margin:0 0 20px;font-size:12px;letter-spacing:.12em;text-transform:uppercase">Commentaires</h2>
@@ -541,6 +629,7 @@ def author_key(name: str) -> str:
 
 
 AUTHOR_KEYS: set[str] = set()   # rempli dans main() à partir de articles.csv
+AUTHOR_NAMES: dict[str, str] = {}   # author_key -> « Prénom Nom » (membres.csv), pour le JSON-LD
 
 
 def render_card(membre: dict, show_badge: bool = False) -> str:
@@ -576,10 +665,14 @@ def render_card(membre: dict, show_badge: bool = False) -> str:
 
 
 def render_alumnus(membre: dict) -> str:
+    link = (
+        f'<br><a class="f-ring" href="../?author={quote(membre["nom"])}#explorer" style="font-size:13px;font-weight:700">'
+        'Voir ses articles →</a>'
+    ) if author_key(membre["nom"]) in AUTHOR_KEYS else ""
     return f"""\
         <li style="display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid #65466e33;border-radius:4px">
           <div aria-hidden="true" style="flex:none;width:44px;height:44px;border-radius:4px;background:#65466e;color:#b1ed4e;font-weight:700;display:flex;align-items:center;justify-content:center">{escape(initials(membre["nom"]))}</div>
-          <div style="font-size:14px;line-height:1.4"><strong>{escape(membre["nom"])}</strong><br>{escape(membre["role"])}</div>
+          <div style="font-size:14px;line-height:1.4"><strong>{escape(membre["nom"])}</strong><br>{escape(membre["role"])}{link}</div>
         </li>"""
 
 
@@ -688,10 +781,18 @@ def main():
         print(f"Erreur : fichier introuvable : {csv_articles}")
         sys.exit(1)
 
+    print(f"\n📂  Chargement de {ISSUES_CSV}…")
+    load_issues(ISSUES_CSV)
+
     print(f"\n📂  Chargement de {csv_articles}…")
     articles = load_articles(csv_articles)
     print(f"✓  {len(articles)} articles chargés.\n")
     AUTHOR_KEYS.update(author_key(a["author"]) for a in articles)
+    if os.path.exists(csv_membres):
+        with open(csv_membres, newline="", encoding="utf-8") as mf:
+            for row in csv.DictReader(mf):
+                if row.get("Nom"):
+                    AUTHOR_NAMES[author_key(row["Nom"])] = row["Nom"].strip()
 
     print("📄  Mise à jour de index.html…")
     inject_index(articles)

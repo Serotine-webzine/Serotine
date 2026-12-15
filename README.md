@@ -46,7 +46,7 @@ serotine_rebrand/
 2. Régénérer le site :
 
    ```bash
-   python generate_site.py articles.csv
+   python3 build.py
    ```
 
 ---
@@ -55,22 +55,21 @@ serotine_rebrand/
 
 1. Ajouter les articles du numéro dans `articles.csv` (voir ci-dessus).
 
-2. Ajouter les métadonnées du nouveau numéro dans `ISSUE_META` dans `generate_site.py` :
+2. Ajouter une ligne pour le nouveau numéro dans `data/numeros.csv` :
 
-   ```python
-   ISSUE_META = {
-       6: ("media/Serotine6.jpg", "https://heyzine.com/flip-book/XXXXXXXX.html", "Octobre 2026"),
-       5: ("media/Serotine5.jpg", "https://heyzine.com/flip-book/c5bd9067c1.html", "Mai 2026"),
-       # …
-   }
+   ```csv
+   numero,saison,date,couverture,lien
+   9,3,Janvier 2027,media/serotine9.webp,https://serotine-webzine.aflip.in/serotine9.html
    ```
 
-3. Déposer la couverture du numéro dans `media/` (`Serotine6.jpg`).
+   La colonne `issueLabel` de `articles.csv` peut rester vide : `build.py` la complète avec le numéro et la date de `numeros.csv`.
+
+3. Déposer la couverture du numéro dans `media/` (`serotine9.webp`).
 
 4. Régénérer :
 
    ```bash
-   python generate_site.py articles.csv
+   python3 build.py
    ```
 
    Le script met à jour automatiquement :
