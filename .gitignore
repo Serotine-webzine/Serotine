@@ -6,3 +6,26 @@ node_modules
 yarn-error.log
 moodboard/*
 TODO.md
+
+# Documents sensibles : secrets, clés, identifiants, sauvegardes
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+secrets*
+credentials*
+config.json
+*.sqlite
+*.sqlite3
+*.db
+*.bak
+*.log
+__pycache__/
+.DS_Store
+
+# Sources du build : gardées en local, inutiles à l'affichage du site
+data/*
+!data/don.json
+*.py
