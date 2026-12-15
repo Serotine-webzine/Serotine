@@ -8,19 +8,22 @@ Déployé sur GitHub Pages à l'adresse **[serotine.fr](https://serotine.fr)**.
 ## Structure du projet
 
 ```
-serotine_rebrand/
-├── index.html              # Page d'accueil
-├── comite.html             # Comité de rédaction (généré par update_comite.py)
-├── mentions-legales.html   # Mentions légales
-├── 404.html                # Page d'erreur (générée par generate_site.py)
-├── serotine.css            # Feuille de style partagée (source unique)
-├── components.js           # Navigation et footer injectés sur toutes les pages
-├── generate_site.py        # Générateur de pages articles depuis articles.csv
-├── update_comite.py        # Générateur de la page comité depuis membres.csv
-├── articles.csv            # Données des articles (source de vérité)
-├── membres.csv             # Données des membres du comité (source de vérité)
-├── articles/               # Pages HTML des articles (générées — ne pas modifier à la main)
-└── media/                  # Images, SVGs, favicon
+.
+├── index.html              # Page d'accueil (blocs HERO / CARDS / ARCHIVES générés)
+├── comite/index.html       # À propos et comité (sections générées depuis membres.csv)
+├── mentions-legales/       # Mentions légales
+├── confidentialite/        # Politique de confidentialité
+├── 404.html                # Page d'erreur (générée)
+├── css/serotine.css        # Feuille de style partagée
+├── components.js           # Navigation et pied de page injectés sur toutes les pages
+├── build.py                # Générateur unique du site (local, non versionné)
+├── data/                   # Sources du build (locales, non versionnées)
+│   ├── articles.csv        #   articles
+│   ├── numeros.csv         #   numéros : saison, date, couverture, lien de lecture
+│   ├── membres.csv         #   membres et comité
+│   └── don.json            #   jauge des dons (lue par la page, donc versionnée)
+├── articles/               # Pages d'articles (générées, ne pas modifier à la main)
+└── media/                  # Images, SVG, favicon
 ```
 
 **Palette** : Bleu acier `#435c6e` · Bleu clair `#6a8fa5` · Bleu nuit `#2d4255` · Ambre `#edaf55`  
@@ -83,16 +86,16 @@ serotine_rebrand/
 
 ## Mettre à jour la page Comité
 
-La page `comite.html` est générée depuis `membres.csv` :
+La page `comite/index.html` est générée depuis `data/membres.csv` par le même script que le reste du site :
 
 ```bash
-python update_comite.py membres.csv
+python3 build.py
 ```
 
 **Colonnes de `membres.csv`** : `Nom, Rôle, Biographie, URL, Type, Image, Speciality`  
 **Valeurs de `Type`** : `comite` · `membre_projet` · `ancien_membre`
 
-> ⚠ Ne pas modifier manuellement les sections entre `<!-- PROJET_START -->` / `<!-- PROJET_END -->` et `<!-- ANCIENS_START -->` / `<!-- ANCIENS_END -->` dans `comite.html` — elles seront écrasées par le script.
+> ⚠ Ne pas modifier manuellement les sections entre `<!-- PROJET_START -->` / `<!-- PROJET_END -->` et `<!-- ANCIENS_START -->` / `<!-- ANCIENS_END -->` dans `comite/index.html` : elles sont écrasées par le script.
 
 ---
 
